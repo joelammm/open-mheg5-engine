@@ -120,10 +120,9 @@ carousel.onTsPacket(tsBuffer, packetOffset, pid);
 
 ## Download Demo App (DTMB TV Player v3.0.0.0)
 
-Want to try this MHEG-5 engine in action on a real Android device with a USB DTMB tuner (or offline `.ts` recordings)? Download the latest compiled APK (`DTV-3.0.0.0-20261223-1250.apk`) below:
+Want to try this MHEG-5 engine in action on a real Android device with a USB DTMB tuner (or offline `.ts` recordings)? Please download the latest APK from the dedicated project repository:
 
-- **Google Drive**: [Download DTV-3.0.0.0-20261223-1250.apk (Google Drive)](https://drive.google.com/file/d/1dSwLpEpB_pXF-3wGqat2OEOcI0Z9ho3H/view?usp=sharing)
-- **Baidu Netdisk（百度網盤）**: [下載 DTV-3.0.0.0-20261223-1250.apk（百度網盤）](https://pan.baidu.com/s/1HCaoo9GCIOsBCyycVrqIHQ?pwd=94mt) — 提取碼 / Extraction Code: `94mt`
+- **GitHub Project & Releases**: [https://github.com/joelammm/DTMB-DTV-AndroidTV](https://github.com/joelammm/DTMB-DTV-AndroidTV)（[前往 Releases 下載最新 APK](https://github.com/joelammm/DTMB-DTV-AndroidTV/releases/latest)）
 
 > **Notice / 預告**：**DTMB TV Android TV 版稍後推出**（Dedicated Android TV Edition coming soon!）
 
