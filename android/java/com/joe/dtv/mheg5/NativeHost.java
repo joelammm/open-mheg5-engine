@@ -5,7 +5,7 @@ package com.joe.dtv.mheg5;
  * <p>
  * Clean-room ISO/IEC 13522-5 MHEG-5 宿主回呼介面（
  * clean-room C99 重實作），Kotlin → Java 轉譯（用戶指定 Java + C）。
- * 對應 iTK itkporting 移植層：引擎透過此介面存取虛擬檔案系統
+ * 平台無關宿主介面：引擎透過此介面存取虛擬檔案系統
  * （DSM:// ram:/ nvm:/）、NVM 永久儲存與日誌。
  * <p>
  * JNI 端（mheg5_jni.c）以 GetMethodID 按方法名反射呼叫 —— 方法簽名

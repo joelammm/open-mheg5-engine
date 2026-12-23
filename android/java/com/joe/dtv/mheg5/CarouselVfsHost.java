@@ -11,7 +11,7 @@ import java.util.HashMap;
 /**
  * CarouselVfsHost — 廣播輪播 VFS/NVM host（v2.9.11）
  * <p>
- * 對應 MHEG-5 之 dfsa（DSM-CC FileSystem Adapter）＋ MHEG-NVM。
+ * DSM-CC 虛擬檔案系統橋接層＋ MHEG-NVM。
  * 參考專案示範層 AssetsVfsHost（assets/mheg 本地模擬）改接真實
  * 廣播輪播 —— MHEG-5 引擎正式落地 DTV App：
  * <ul>

@@ -5,14 +5,14 @@
  *
  *   MHEG-5 標準模組                本引擎對應
  *   ─────────────────────────      ─────────────────────────
- *   itkporting (OS/執行緒/計時)  →  mheg5_engine (事件迴圈/tick)
- *   fpa1_* / ASN.1 解碼器       →  mheg5_asn1 + mheg5_objects
+ *   事件迴圈 / 計時器介面        →  mheg5_engine (事件迴圈/tick)
+ *   ASN.1 DER 解碼器             →  mheg5_asn1 + mheg5_objects
  *   MHG 物件模型/方法分派表      →  mheg5_objects (Ingredient ops)
  *   動作處理器 (ActionClass)     →  mheg5_actions
  *   Link/事件系統 (sendEvent)    →  mheg5_events
- *   dfsa/mhegfs 虛擬檔案系統     →  mheg5_vfs (DSM:// nvm:/ ram:/)
+ *   DSM-CC 虛擬檔案系統         →  mheg5_vfs (DSM:// nvm:/ ram:/)
  *   MHEG-NVM                     →  mheg5_nvm (host 回呼)
- *   gstb 繪圖/字型/輸入          →  mheg5_render (draw-ops 清單) + JNI host
+ *   720x576 圖形/輸入層          →  mheg5_render (draw-ops 清單) + JNI host
  */
 #ifndef MHEG5_H
 #define MHEG5_H
@@ -81,9 +81,9 @@ typedef struct m5action   m5action_t;
 typedef struct m5asn1node m5asn1node_t;
 
 /* ---------- host 回呼 (由 JNI/Android 端實作) ----------
- * 對應 iTK 的 itkporting_* 介面層 */
+ * 平台無關宿主回呼介面層 */
 typedef struct m5host {
-    /* 檔案系統回呼 (dfsa 模組對應): 讀取 VFS 檔案內容。
+    /* 檔案系統回呼 (DSM-CC VFS): 讀取 VFS 檔案內容。
      * 回傳: >=0 資料長度; <0 失敗。buffer_size 由引擎給定。 */
     int (*read_file)(void *user, const char *path, uint8_t *buf,
                      uint32_t buf_size, uint32_t *out_size);

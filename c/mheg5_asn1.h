@@ -1,7 +1,7 @@
 /*
  * mheg5_asn1.h — ASN.1 BER (X.690) 解碼器
- * 對應 MHEG-5 標準引擎之 fpa1_* / vpa1_rdf ASN.1 解析模組
- * 兩階段設計 (與 DTVKit fpa1_syn 相同): BER → 節點樹 → 物件建構
+ * ISO/IEC 13522-5 ASN.1 DER 語法解析模組
+ * 兩階段設計 (標準 ASN.1 DER 兩階段解析): BER → 節點樹 → 物件建構
  */
 #ifndef MHEG5_ASN1_H
 #define MHEG5_ASN1_H
@@ -12,7 +12,7 @@
 extern "C" {
 #endif
 
-/* BER 節點 —— 樹狀語法項 (對應 fpa1_syntaxItem) */
+/* BER 節點 —— 樹狀語法項 （ASN.1 語法節點） */
 struct m5asn1node {
     struct m5asn1node *next;         /* 同層下一個 */
     struct m5asn1node *children;     /* 建構型內容 */

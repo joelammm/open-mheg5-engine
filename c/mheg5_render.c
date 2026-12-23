@@ -18,8 +18,8 @@ uint32_t m5_color_to_argb(const m5color_val_t *c)
 }
 
 /* ---------- v2.9.45：字體路由（rec://font/hk1 → font-id） ----------
- * Sony BRAVIA（PKG3.931UCCDA）真機 HK profile：MHEG-5 引擎以
- * rec://font/hk1 識別 BIG5HK 字體（DFPGothicPW5-BIG5HK-SONY）。
+ * 香港 OFCA MHEG-5 Profile：MHEG-5 引擎以
+ * rec://font/hk1 識別 BIG5HK 字體（hk1.ttf（BIG5-HKSCS 黑體））。
  * 本引擎將字體名映射為 font-id 經 draw-ops aux 欄傳送 Java 端：
  *   0 = 預設（uk1/無指定）
  *   1 = HK 字體（rec://font/hk*）

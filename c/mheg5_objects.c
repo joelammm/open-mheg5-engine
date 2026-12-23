@@ -2,7 +2,7 @@
  * mheg5_objects.c — MHEG-5 物件解碼與群組管理
  * ====================================================
  * 兩階段: BER → m5asn1node 樹 (mheg5_asn1) → 本檔建構 m5group/m5object
- * 對應 MHEG-5 之 fpa1_* + asn1_create_* 建構模組
+ * ISO/IEC 13522-5 物件建構模組
  */
 #include "mheg5_objects.h"
 #include "mheg5_engine.h"
@@ -731,7 +731,7 @@ m5action_t *mheg5_decode_actions(m5engine_t *eng, m5group_t *g,
  * 真機「[98]/[108] 結果變數缺失—參數結構未解出」全敗（GSI → 82/83 有值
  * 但冇回寫目標 → links 682/683/685 死鏈 → 卡死空白 105.m＝「MHEG5又壞
  * 掉了」）。另舊稱「[84] 16B 期望值」實為後隨動作 [212]SetVariable。
- * 權威表（mheg5_tags.h / vpa1_tgs.h 譜系）：227=generic-octet-string、
+ * 權威表（ISO/IEC 13522-5 mheg5_tags.h）：227=generic-octet-string、
  * 226=generic-integer、236=indirect。
  * 掃描策略：參數樹全遞迴 —— [227] 取內含 universal OCTET（服務參考）；
  * [226] 內 [236]{INT} 取結果變數編號（GSI 回寫目標）。舊 [99]/[98]/[108]
@@ -1407,7 +1407,7 @@ static int decode_ingredient(m5engine_t *eng, m5group_t *g, const m5asn1node_t *
         case MHEG5_CLS_HJUST: {                /* [87] */
             /* v2.9.41：對齊枚舉正規化（獨立審計 P1-4）—— 真流
              * Justification 枚舉值：start=1/end=43/centre=44/justified=45
-             * （vpa1_tgs 譜系 MHEG5_MISC_*）。舊版原值直通 draw-ops →
+             * （ISO 13522-5 標籤對映）。舊版原值直通 draw-ops →
              * Java 層以 1=centre/2=end 誤判（真流 start=1 落 centre、
              * centre=44 落 start）—— 新聞標題/股票欄位對齊全錯。
              * 引擎側統一正規化為內部 0..3（0=start 1=centre 2=end

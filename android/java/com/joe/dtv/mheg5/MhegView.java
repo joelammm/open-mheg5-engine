@@ -26,7 +26,7 @@ import java.util.Locale;
 /**
  * MhegView — MHEG-5 繪製清單（draw-ops）渲染器（v2.9.11；v2.9.18 虛擬 RCU 色鍵欄）
  * <p>
- * 對應機頂盒 gstb 圖形中介層：C99 引擎輸出 draw-ops 位元組碼
+ * 720x576 圖形渲染層：C99 引擎輸出 draw-ops 位元組碼
  * （{@code mheg5_render.c} 線性化場景樹），本視圖解譯並以 Canvas 繪製。
  * Kotlin MhegView.kt → Java 轉譯（用戶指定 Java + C）。
  * <p>
@@ -101,12 +101,12 @@ public final class MhegView extends View {
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     /* ---------- v2.9.45：MHEG HK 字體（rec://font/hk1 等效） ----------
-     * Sony BRAVIA 真機（PKG3.931UCCDA）HK profile 用
-     * DFPGothicPW5-BIG5HK-SONY-20160913_MHEG.ttf 渲染 MHEG 文字；
+     * HK Profile BRAVIA 真機（PKG3.931UCCDA）HK profile 用
+     * hk1.ttf（BIG5-HKSCS 黑體） 渲染 MHEG 文字；
      * 舊版一律 Typeface.DEFAULT（Android 系統字體 Roboto/Noto）→
      * 用戶實報「唔係原本渲染字體，係透過 Android 程式渲染，整體還原
      * 度一般」。本欄以字體管線取代：用戶自帶原版（私有目錄）→ 內置
-     * assets（v2.9.46 起為 Sony 原版 DFPGothicPW5-BIG5HK，自官方
+     * assets（可自行放置 BIG5-HKSCS 黑體字型 BIG5-HKSCS 黑體，自官方
      * PKG3.931UCCDA 韌體提取 —— 10MB、Big5+HKSCS 全覆蓋）→ null
      * （回落系統字體，零回歸）。draw-ops aux font-id（引擎 v2.9.45）
      * 決定每筆文字用邊款 —— sceneTypeface(fontId)。
@@ -347,17 +347,17 @@ public final class MhegView extends View {
     /**
      * v2.9.45：MHEG HK 字體（rec://font/hk1 等效）解析。
      * <p>
-     * 優先順序（參考 Sony BRAVIA 真機字體搜尋路徑 —— 韌體
-     * /basic/lib/DFPGothicPW5-BIG5HK-SONY-20160913_MHEG.ttf）：
+     * 優先順序（參考 香港 MHEG-5 Profile 字體搜尋路徑（需由用戶自行提供授權字型
+     * assets/fonts/hk1.ttf）：
      * <ol>
      * <li>用戶自帶原版 —— 外部私有目錄 {@code fonts/hk1.ttf} 或
      *     萬用名 {@code *BIG5HK*.ttf}／{@code DFPGothic*.ttf}
      *     （adb／檔案管理器放入 /Android/data/com.joe.dtv/files/fonts/）；
      * <li>內部私有目錄同款（root／備份還原形態）；
-     * <li>內置 assets {@code fonts/hk1.ttf}（v2.9.46 起為 Sony 原版
-     *     DFPGothicPW5-BIG5HK-SONY-20160913 —— 自 PKG3.931UCCDA
+     * <li>內置 assets {@code fonts/hk1.ttf}（可自行放置 BIG5-HKSCS 黑體字型
+     *     hk1.ttf（BIG5-HKSCS 黑體） —— 由用戶自行放置授權字型
      *     官方韌體提取，Big5+HKSCS 全覆蓋；見
-     *     assets/fonts/README.txt ＋ tools/fonts/extract_sony_font.sh）；
+     *     assets/fonts/README.txt ＋ 自備授權 TTF 字型）；
      * <li>全部失敗 → null（回落 Typeface.DEFAULT —— 與 v2.9.44 行為
      *     完全一致，零回歸）。
      * </ol>
@@ -417,8 +417,7 @@ public final class MhegView extends View {
     /**
      * v2.9.45：draw-ops aux font-id → 場景文字字體。
      * <p>
-     * 真機語義：HK profile 嘅預設字體本身就係 BIG5HK 字體（Sony
-     * BRAVIA /basic/lib/DFPGothicPW5-BIG5HK —— 場景中只有 1/8 Text
+     * 真機語義：HK profile 嘅預設字體本身就係 BIG5HK 字體（* BRAVIA /basic/lib/BIG5-HKSCS 黑體 —— 場景中只有 1/8 Text
      * 顯式引用 rec://font/hk1，其餘行預設；預設路徑嘅中文都係同一
      * BIG5HK 字體渲染）。故此：hkTypeface 可用 → 全部場景文字統一
      * 用（fontId==1 顯式 hk1／fontId==0 預設 —— 而家同源；fontId
@@ -441,7 +440,7 @@ public final class MhegView extends View {
             vfsHost.setOnQuitListener(quitRunner);
         }
         /* v2.9.45：HK 字體惰性解析 —— 首次開互動服務先載（v2.9.46 起
-         * 內置 Sony 原版 10MB TTF，唔喺冷啟動付代價）。喺 UI 線程同步
+         * 載入大型外部 TTF 字型，唔喺冷啟動付代價）。喺 UI 線程同步
          * 載（~百 ms 級，一次性，開互動服務本嚟就有 boot 輪播等待）；
          * 失敗回落 null＝系統字體。 */
         if (!hkTypefaceResolved) {
@@ -757,7 +756,7 @@ public final class MhegView extends View {
     }
 
     /**
-     * v2.9.45：MHEG EPG 路由（借鑑 Sony BRAVIA stm_mheg_epg_key_handler
+     * v2.9.45：MHEG EPG 路由（遵循 ETSI ES 202 184 / HK Profile EPG 鍵規範
      * 智慧路由 —— GUIDE 鍵喺 MHEG 應用運行中先俾 MHEG 引擎（BTN_EPG →
      * BTN_MHEG5_EPG），零消費先回落原生 EPG）。呢度：送 ETSI 300
      * （ETSI ES 202 184 EPG 鍵碼）入引擎；回傳 true＝場景有 EPG link

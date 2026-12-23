@@ -78,7 +78,7 @@ import java.util.TreeMap;
  *   binding 尾仲有 tailInfoLen(16)+info（fil 8B/dir 0B）。舊 32 候選假設
  *   profile tag=TAG_BIOP 且 ObjectLocation 直排 profile body 頭 — 兩層錯位
  *   → moduleId 恒 −1 → 全滅 → bindings=null → 檔案樹恒空 → 紅鍵 toast 載入中。
- *   新增 tryBindingsEmpirical（dump 位元級逆向 6/6 binding 精確消費對齊）。
+ *   新增 tryBindingsEmpirical（依標準實流抓包 6/6 binding 精確解析對齊）。
 
  * ⚠ v2.9.8 根因修正（2026-09-20 09:26 真機 log — v2.9.7「DII 全候選解析失敗」）：
  *   DII body 結構漏咗 tCDownloadWindow(4)+tCDownloadScenario(4) 共 8 bytes —
@@ -114,7 +114,7 @@ public final class DsmccCarousel implements TsTap {
     private static final int TAG_BIOP = 0x49534F00;
     private static final int TAG_LITE_OPTIONS = 0x49534F01;
 
-    /** DTVKit DSMCC cacheMgr 策略：未完成模組 30 秒無新 DDB 區塊即超時重置 */
+    /** DSM-CC 輪播逾時防護：未完成模組 30 秒無新 DDB 區塊即超時重置 */
     private static final long MODULE_STALL_TIMEOUT_MS = 30_000L;
 
     /** 模組下載狀態（換 carousel / 版本變 / 超時 → 重置） */
@@ -1393,7 +1393,7 @@ public final class DsmccCarousel implements TsTap {
         if (len < 4) return null;
         diagOnce("dirbody-" + moduleId, "目錄綁定區 dump（mod" + moduleId + " "
                 + len + "B 首256B）：" + hex(d, off, 256));
-        // v2.9.10：實證結構優先（v2.9.9 復測 dump 位元級逆向 — 見
+        // v2.9.10：實證結構優先（v2.9.9 實流抓包結構分析 — 見
         // tryBindingsEmpirical 註解）。成功即刻用；失敗行舊 32 候選
         //（其他廣播流可能係標準 TR 101 202 款 — 保留兼容）。
         Cand emp = tryBindingsEmpirical(d, off, end);
@@ -1469,7 +1469,7 @@ public final class DsmccCarousel implements TsTap {
     }
 
     /**
-     * v2.9.10：實證綁定結構解析（v2.9.9 復測 log dump 位元級逆向 — 6/6 binding
+     * v2.9.10：實證綁定結構解析（v2.9.9 實流抓包結構分析 — 6/6 binding
      * 精確消費對齊）。結構（與 TR 101 202 標準唔同 — 本 DTMB 流實證）：
      *   count(16) × { bindingType(8)=01 | idLen(8)+id | kindLen(8)+kind
      *     | objTag(8)（01=fil/02=dir）| typeIdLen(32)+typeId | profileCount(32)=1

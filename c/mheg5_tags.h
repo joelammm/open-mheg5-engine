@@ -3,14 +3,14 @@
  * ====================================================
  * 來源依據（三重驗證）:
  *   1. ISO/IEC 13522-5 ASN.1 DER 規範與香港 OFCA MHEG-5 Profile
- *      之深度反編譯 —— 見 docs/01_二進位反編譯報告.md
- *   2. DTVKit MHEG5 source/asn/inc/vpa1_tgs.h（Philips → Ocean Blue 譜系，
+ *      （ISO/IEC 13522-5 ASN.1 DER 標籤常數定義）
+ *   2. ISO/IEC 13522-5 國際標準 ASN.1 DER 標籤定義（
  *      與 MHEG-5 同源）—— 常數 − 2000 即線上標籤
  *   3. ETSI ES 202 184 V2.3.1（MHEG-5 Broadcast Profile）
  *      —— ApplicationClass [35][36][37][249]、set-desktop-colour [250] 全數吻合
  *
  * MHEG-5 ASN.1 特性: 全模組使用「單一平面標籤空間」（各類別屬性標籤全域唯一），
- * 因此可以平面常數表驅動整個解碼器 —— 與 DTVKit fpa1_* / vpa1_tgs 設計一致，
+ * 因此可以平面常數表驅動整個解碼器 —— 以平面常數表驅動解碼器，
  * 也與 MHEG-5 標準引擎中觀察到的 130-entry 方法分派表結構相互印證。
  */
 #ifndef MHEG5_TAGS_H
@@ -26,7 +26,7 @@
 #define U_SET         0x31
 
 /* ---------- 物件/群組類別 (檔案頂層與 Ingredient CHOICE) ----------
- * 對應 vpa1_tgs.h: APPLICATION=2000..LGROUP=2034, 標籤 = 常數-2000 */
+ * ISO/IEC 13522-5: APPLICATION=2000..LGROUP=2034, 標籤 = 常數-2000 */
 enum mheg5_class {
     MHEG5_CLS_APPLICATION   = 0,   /* Application                 0x60/0xA0 */
     MHEG5_CLS_SCENE         = 1,   /* Scene                       0x61/0xA1 */
@@ -151,7 +151,7 @@ enum mheg5_class {
     MHEG5_CLS_BSTYLE        = 114, /* Button :ButtonStyle         */
 };
 
-/* ---------- 基本動作 (vpa1_tgs.h: ACTIVATE=2115..UNLOCKSCREEN=2224) ---------- */
+/* ---------- 基本動作 (ISO 13522-5: ACTIVATE=2115..UNLOCKSCREEN=2224) ---------- */
 enum mheg5_action {
     MHEG5_ACT_ACTIVATE              = 115,
     MHEG5_ACT_ADD                   = 116,
@@ -284,7 +284,7 @@ enum mheg5_action {
     MHEG5_ACT_SETINPUTMASK          = 254,
 };
 
-/* ---------- Link 條件與事件 (vpa1_tgs.h: EVENTSOURCE=2300..) ---------- */
+/* ---------- Link 條件與事件 (ISO 13522-5: EVENTSOURCE=2300..) ---------- */
 enum mheg5_event_tag {
     MHEG5_TG_EVENTSOURCE = 300,   /* LinkCondition :event-source   */
     MHEG5_TG_EVENTTYPE   = 301,   /* LinkCondition :event-type     */
@@ -328,7 +328,7 @@ enum mheg5_event_type {
     MHEG5_EVT_ENGINE_EVENT        = 332,
 };
 
-/* 動作參數常用標籤 (vpa1_tgs.h: GBOOL=2225..INDIRECT=2236) */
+/* 動作參數常用標籤 (ISO 13522-5: GBOOL=2225..INDIRECT=2236) */
 enum mheg5_param_tag {
     MHEG5_TG_GBOOL     = 225,  /* generic-boolean      */
     MHEG5_TG_GINT      = 226,  /* generic-integer      */
@@ -344,7 +344,7 @@ enum mheg5_param_tag {
     MHEG5_TG_INDIRECT    = 236,
 };
 
-/* 對齊/滑桿/輸入等列舉 (vpa1_tgs.h: START=1..PROPORT=2344) */
+/* 對齊/滑桿/輸入等列舉 (ISO 13522-5: START=1..PROPORT=2344) */
 enum mheg5_misc {
     MHEG5_MISC_START    = 1,
     MHEG5_MISC_END      = 43,

@@ -13,7 +13,7 @@ extern "C" {
 #endif
 
 /* 簡單 bump allocator —— 引擎一次載入場景, 生命週期同步,
- * 對應 MHEG-5 之 itkport_heap 模組概念, 但以區塊池實作 */
+ * 輕量區塊記憶體池實作 */
 #define M5_POOL_BLOCK 65536
 
 typedef struct m5pool {

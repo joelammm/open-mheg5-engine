@@ -2,7 +2,7 @@
  * mheg5_jni.c — JNI 綁定層 (DTV App ↔ MHEG-5 C99 引擎)
  * =====================================================
  * Clean-room ISO/IEC 13522-5 MHEG-5 JNI 橋接層。
- * 對應 iTK 之 itkporting 移植層: 檔案/NVM/日誌 host 回呼。
+ * 平台無關宿主介面: 檔案/NVM/日誌 host 回呼。
  * 全部在呼叫執行緒上同步執行 (單執行緒引擎模型, 與 MHEG-5 一致)。
  *
  * 綁定目標: com.joe.dtv.mheg5.Mheg5Engine (Java — 用戶指定 Java + C,

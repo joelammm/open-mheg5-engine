@@ -33,7 +33,7 @@ public final class MhegKeys {
     public static final int YELLOW = 102;
     public static final int BLUE = 103;
     public static final int TEXT = 104;
-    /** DTVKit MHEG5_KEY_INFO / ETSI ES 202 184 Table 11.8 */
+    /** ETSI ES 202 184 Table 11.8 */
     public static final int INFO = 105;
     public static final int STOP = 120;
     public static final int PLAY = 121;
@@ -45,7 +45,7 @@ public final class MhegKeys {
 
     /**
      * Android KeyEvent → MHEG ETSI 鍵碼；0 = 不屬 MHEG（上層自行處理）。
-     * 完整對齊 DTVKit MHEG5 25.12.0 mheg5_keypress.h（E_MHEG5_KEY）及 ETSI ES 202 184：
+     * 完整對齊 ETSI ES 202 184：
      * 涵蓋五向、數字 0-9（含 NUMPAD）、SELECT、CANCEL、HELP、四色鍵、TEXT、INFO、EPG、媒體鍵。
      */
     public static int fromKeyCode(int keyCode) {

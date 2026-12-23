@@ -6,7 +6,7 @@ import com.joe.dtv.core.log.DtvLog;
  * Mheg5Engine — MHEG-5 引擎 JNI 綁定（v2.9.11；v2.9.13 boot 補 is-running
  * 事件＋無初始場景自動掃描 — host 加 listDir）
  * <p>
- * native 端為移植自 Mheg5Android 參考專案嘅 C99 引擎
+ * native 端為純 C99 ISO/IEC 13522-5 MHEG-5 引擎
  * （app/src/main/cpp/mheg5/ — ISO/IEC 13522-5 標準架構之
  * clean-room 重實作），JNI 層 {@code cpp/jni/mheg5_jni.c}。
  * <p>

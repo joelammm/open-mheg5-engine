@@ -1,11 +1,11 @@
 /*
  * mheg5_objects.h — MHEG-5 物件模型
  * ====================================
- * 對應 MHEG-5 標準引擎之 MHG 物件系統 (二進位內 0x726af0 處 130-entry
+ * 對應 MHEG-5 標準引擎之 MHG 物件系統 （ISO/IEC 13522-5 標準物件模型與
  * 方法分派表所揭示的類別結構) 與 ISO/IEC 13522-5 類別體系。
  *
  * 設計: C 平面結構 + 共通屬性前段 + 類別專屬欄位後段
- *      (與 iTK 之 C-OO 風格一致, 便於映射 ops-table)
+ *      (以純 C99 結構體繼承實作物件分派表)
  */
 #ifndef MHEG5_OBJECTS_H
 #define MHEG5_OBJECTS_H

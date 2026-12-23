@@ -13,7 +13,7 @@
 /* v2.9.67：版本字串綁定 app 版本 —— 真機 log 一睇就知行緊邊個 build。
  * 舊字串 "1.0 (ISO-13522-5…)" 自 v2.9.11 起不變，令 16:03 複測 log 實為
  * 舊引擎輸出卻無從判斷（詳見 CHANGES-v2.9.14.md §2 證據鏈）。 */
-#define MHEG5_VERSION_STR "Mheg5Android 1.2 (DTV v2.9.67 hub-panel)"
+#define MHEG5_VERSION_STR "OpenMHEG5 1.0 (ISO/IEC 13522-5 C99)"
 
 /* v2.9.67：前向宣告 —— hub auto panel ＋ 黃鍵 fallback helpers
  * （mheg5_set_service_routes 內會調用 enable_yellow_fallback）。 */

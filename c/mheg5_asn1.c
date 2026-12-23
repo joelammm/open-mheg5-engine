@@ -1,6 +1,6 @@
 /*
  * mheg5_asn1.c — ASN.1 BER (X.690) 解碼器實作
- * 單一遞迴 TLV 解析 → 節點樹 (fpa1_syn 兩階段設計之第一階段)
+ * 單一遞迴 TLV 解析 → 節點樹 （ASN.1 DER 兩階段解析第一階段）
  */
 #include "mheg5_asn1.h"
 #include <string.h>
