@@ -1,6 +1,6 @@
 # Open MHEG-5 Engine (Pure C99 + DSM-CC Object Carousel + Android NDK)
 
-[![Build Pure C99 MHEG-5 Engine](https://github.com/Vendor2500/open-mheg5-engine/actions/workflows/build.yml/badge.svg)](https://github.com/Vendor2500/open-mheg5-engine/actions/workflows/build.yml)
+[![Build Pure C99 MHEG-5 Engine](https://github.com/joelammm/open-mheg5-engine/actions/workflows/build.yml/badge.svg)](https://github.com/joelammm/open-mheg5-engine/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/joelammmmm)
 
@@ -118,12 +118,14 @@ carousel.onTsPacket(tsBuffer, packetOffset, pid);
 
 ---
 
-## Download Demo App (DTMB TV Player v3.0.0.0 for Android / Android TV)
+## Download Demo App (DTMB TV Player v3.0.0.0)
 
-Want to try this MHEG-5 engine in action on a real Android phone or Android TV with a USB DTMB tuner (or offline `.ts` recordings)? Download the latest compiled APK (`DTV-3.0.0.0-20261223-1232.apk`) below:
+Want to try this MHEG-5 engine in action on a real Android device with a USB DTMB tuner (or offline `.ts` recordings)? Download the latest compiled APK (`DTV-3.0.0.0-20261223-1250.apk`) below:
 
-- **Google Drive**: [Download DTV-3.0.0.0-20261223-1232.apk (Google Drive)](https://drive.google.com/file/d/1AFfIEBX7JmjF3kTabkEG7TNAksf4mOi6/view?usp=sharing)
-- **Baidu Netdisk（百度網盤）**: [下載 DTV-3.0.0.0-20261223-1232.apk（百度網盤）](https://pan.baidu.com/s/1-8xzQGXpKS7u58ZHx-4C3Q?pwd=ykba) — 提取碼 / Extraction Code: `ykba`
+- **Google Drive**: [Download DTV-3.0.0.0-20261223-1250.apk (Google Drive)](https://drive.google.com/file/d/1dSwLpEpB_pXF-3wGqat2OEOcI0Z9ho3H/view?usp=sharing)
+- **Baidu Netdisk（百度網盤）**: [下載 DTV-3.0.0.0-20261223-1250.apk（百度網盤）](https://pan.baidu.com/s/1HCaoo9GCIOsBCyycVrqIHQ?pwd=94mt) — 提取碼 / Extraction Code: `94mt`
+
+> **Notice / 預告**：**DTMB TV Android TV 版稍後推出**（Dedicated Android TV Edition coming soon!）
 
 ### Supported USB DTMB Tuners / 支援的 USB DTMB 電視棒
 
